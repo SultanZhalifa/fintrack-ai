@@ -14,9 +14,10 @@ function triggerDownload(content, filename, mime) {
   URL.revokeObjectURL(url);
 }
 
-const escapeCell = (v) => {
-  const s = String(v ?? '');
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+/** Quote a CSV cell. Text that a spreadsheet would run as a formula gets a leading apostrophe. */
+export const escapeCell = (v) => {
+  const s = typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v ?? '');
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
 const stamp = () => new Date().toISOString().slice(0, 10);
