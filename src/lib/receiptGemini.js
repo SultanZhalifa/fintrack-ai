@@ -1,5 +1,5 @@
 /**
- * Receipt extraction via Gemini Vision (gemini-2.0-flash is multimodal).
+ * Receipt extraction via Gemini Vision.
  * Sends the receipt image to /api/gemini, which asks for strict JSON. Real data only — throws on
  * failure so the caller can fall back to on-device OCR or manual entry.
  *

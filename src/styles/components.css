@@ -2,7 +2,7 @@
    Components — shared design-system classes
    ============================================================ */
 
-/* ---------- App shell / layout ---------- */
+/* App shell / layout */
 .app-shell { display: flex; min-height: 100vh; background: var(--bg); }
 
 .sidebar {
@@ -34,7 +34,7 @@
   padding: 32px 40px 64px;
 }
 
-/* ---------- Brand ---------- */
+/* Brand */
 .brand {
   display: flex;
   align-items: center;
@@ -60,7 +60,7 @@
 }
 .brand-dot { color: var(--accent); }
 
-/* ---------- Nav ---------- */
+/* Nav */
 .nav-group-label {
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -102,7 +102,7 @@
   color: var(--text-3);
 }
 
-/* ---------- Topbar (mobile) ---------- */
+/* Topbar (mobile) */
 .topbar {
   display: none;
   align-items: center;
@@ -117,7 +117,7 @@
   z-index: 40;
 }
 
-/* ---------- Page header ---------- */
+/* Page header */
 .page-header {
   display: flex;
   align-items: flex-start;
@@ -130,7 +130,7 @@
 .page-sub { color: var(--text-3); font-size: 0.9rem; margin-top: 4px; }
 .page-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-/* ---------- Card ---------- */
+/* Card */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -144,12 +144,12 @@
 .card-title { font-family: var(--font-d); font-weight: 700; font-size: 1rem; color: var(--text-1); }
 .card-subtitle { font-size: 0.78rem; color: var(--text-3); margin-top: 2px; }
 
-/* ---------- Grids ---------- */
+/* Grids */
 .grid { display: grid; gap: 16px; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 
-/* ---------- Stat card ---------- */
+/* Stat card */
 .stat-card { position: relative; overflow: hidden; }
 .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .stat-label { font-size: 0.74rem; color: var(--text-3); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -163,7 +163,7 @@
 .stat-delta.down { color: var(--expense); }
 .stat-delta.flat { color: var(--text-3); }
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -204,7 +204,7 @@
 .icon-btn:hover { background: var(--surface-3); color: var(--text-1); }
 .icon-btn.danger:hover { background: var(--expense-soft); color: var(--expense); }
 
-/* ---------- Badges / pills ---------- */
+/* Badges / pills */
 .badge {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 3px 10px; border-radius: var(--r-full);
@@ -233,7 +233,7 @@
 .segment button.active.income { color: var(--income); }
 .segment button.active.expense { color: var(--expense); }
 
-/* ---------- Forms ---------- */
+/* Forms */
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field-label { font-size: 0.78rem; color: var(--text-2); font-weight: 600; }
 .field-hint { font-size: 0.74rem; color: var(--text-3); }
@@ -284,7 +284,7 @@
 
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-/* ---------- Transaction filters ---------- */
+/* Transaction filters */
 .filters-card { display: grid; gap: 12px; }
 .filters-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; }
 .filters-row-dates { grid-template-columns: repeat(2, 1fr); }
@@ -293,7 +293,7 @@
   .filters-row-dates { grid-template-columns: 1fr 1fr; }
 }
 
-/* ---------- Modal ---------- */
+/* Modal */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 900;
   background: var(--overlay);
@@ -314,11 +314,11 @@
 .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
 .modal-title { font-family: var(--font-d); font-size: 1.15rem; font-weight: 700; }
 
-/* ---------- Progress bar ---------- */
+/* Progress bar */
 .progress { height: 8px; border-radius: var(--r-full); background: var(--surface-3); overflow: hidden; }
 .progress-fill { height: 100%; border-radius: var(--r-full); transition: width 0.6s var(--ease); }
 
-/* ---------- Transaction row ---------- */
+/* Transaction row */
 .tx-row {
   display: flex; align-items: center; gap: 14px;
   padding: 13px 10px; border-radius: var(--r-sm);
@@ -345,7 +345,7 @@
 .tx-amount { font-family: var(--font-d); font-weight: 700; font-size: 0.95rem; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .tx-actions { display: flex; gap: 2px; flex-shrink: 0; }
 
-/* ---------- Empty state ---------- */
+/* Empty state */
 .empty {
   text-align: center;
   padding: 48px 20px;
@@ -360,7 +360,7 @@
 .empty-title { font-weight: 600; color: var(--text-2); font-size: 0.95rem; margin-bottom: 4px; }
 .empty-sub { font-size: 0.84rem; color: var(--text-3); max-width: 320px; margin: 0 auto 18px; }
 
-/* ---------- AI insight box ---------- */
+/* AI insight box */
 .ai-box {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -372,7 +372,7 @@
   white-space: pre-wrap;
 }
 
-/* ---------- Toasts ---------- */
+/* Toasts */
 .toast-wrap {
   position: fixed; bottom: 20px; right: 20px; z-index: 1000;
   display: flex; flex-direction: column; gap: 10px;
@@ -391,7 +391,7 @@
 .toast.info { border-left-color: var(--info); }
 .toast-icon { display: flex; flex-shrink: 0; }
 
-/* ---------- Scan hint (prefilled-from-receipt banner) ---------- */
+/* Scan hint (prefilled-from-receipt banner) */
 .scan-hint {
   display: flex; align-items: center; gap: 8px;
   padding: 10px 14px; margin-bottom: 18px;
@@ -400,7 +400,7 @@
   font-size: 0.82rem; font-weight: 500;
 }
 
-/* ---------- Onboarding ---------- */
+/* Onboarding */
 .onboard-overlay {
   position: fixed; inset: 0; z-index: 1100;
   display: grid; place-items: center; padding: 20px;
@@ -429,7 +429,7 @@
 .onboard-choice.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-700); font-weight: 600; }
 .onboard-privacy { display: flex; align-items: center; gap: 7px; font-size: 0.8rem; color: var(--text-3); margin: 20px 0; }
 
-/* ---------- Command palette ---------- */
+/* Command palette */
 .cmd-palette {
   width: 100%; max-width: 560px;
   background: var(--surface);
@@ -459,7 +459,7 @@
 .cmd-item.active .cmd-item-icon { color: var(--accent); }
 .cmd-empty { padding: 28px; text-align: center; color: var(--text-3); font-size: 0.9rem; }
 
-/* ---------- Mobile drawer ---------- */
+/* Mobile drawer */
 .drawer-overlay { position: fixed; inset: 0; background: var(--overlay); z-index: 60; }
 .drawer {
   position: fixed; top: 0; left: 0; bottom: 0;

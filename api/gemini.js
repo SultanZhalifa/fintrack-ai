@@ -9,7 +9,10 @@
  * Prompts are built here, not in the client, so the endpoint can't be used as
  * a general-purpose Gemini relay.
  */
-const MODEL_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+// gemini-2.0-flash was shut down on 1 June 2026. Override with GEMINI_MODEL when this one is retired.
+const MODEL = /^gemini-[a-z0-9.-]+$/.test(process.env.GEMINI_MODEL || '') ? process.env.GEMINI_MODEL : 'gemini-3.5-flash';
+const MODEL_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+const UPSTREAM_TIMEOUT_MS = 25_000;
 
 const MAX_IMAGE_CHARS = 3_000_000; // ~2.2 MB of JPEG as base64, under Vercel's 4.5 MB body limit
 const RATE_LIMIT = 10; // requests per IP per minute (per warm instance)
@@ -18,10 +21,14 @@ const hits = new Map();
 function rateLimited(ip) {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < 60_000);
+  if (recent.length >= RATE_LIMIT) return true;
   recent.push(now);
   hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > RATE_LIMIT;
+  // Drop idle clients only. Clearing the whole map would hand everyone a fresh quota.
+  if (hits.size > 5000) {
+    for (const [key, times] of hits) if (now - times.at(-1) >= 60_000) hits.delete(key);
+  }
+  return false;
 }
 
 const shortText = (v, max = 60) => (typeof v === 'string' && v.length <= max ? v : null);
@@ -101,10 +108,14 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
     if (!upstream.ok) return res.status(502).json({ error: `Gemini request failed (${upstream.status})` });
     const data = await upstream.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const text = (data.candidates?.[0]?.content?.parts ?? [])
+      .filter((part) => typeof part.text === 'string' && !part.thought)
+      .map((part) => part.text)
+      .join('');
     if (!text) return res.status(502).json({ error: 'Empty response from Gemini' });
     return res.status(200).json({ text });
   } catch {

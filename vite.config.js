@@ -10,9 +10,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icon.svg'],
       manifest: {
-        name: 'FinTrack.ai — Personal Finance',
+        name: 'FinTrack.ai',
         short_name: 'FinTrack',
-        description: 'Warm, eye-friendly personal finance tracker with budgets, accounts, recurring, forecasting, and AI insights. Local-first and private.',
+        description: 'Local-first money tracker with accounts, budgets, recurring items and a month-end forecast.',
         theme_color: '#FAF6F0',
         background_color: '#FAF6F0',
         display: 'standalone',

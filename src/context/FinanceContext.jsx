@@ -26,7 +26,7 @@ export function FinanceProvider({ children }) {
   const [categories, setCategories] = useLocalStorage(STORAGE_KEYS.categories, initial(STORAGE_KEYS.categories, DEFAULT_CATEGORIES));
   const [recurrings, setRecurrings] = useLocalStorage(STORAGE_KEYS.recurrings, initial(STORAGE_KEYS.recurrings, []));
 
-  // ---- Transaction CRUD ----
+  // Transaction CRUD
   const addTransaction = useCallback((tx) => {
     const newTx = {
       ...tx,
@@ -48,7 +48,7 @@ export function FinanceProvider({ children }) {
     setTransactions((prev) => prev.filter((t) => t.id !== id));
   }, [setTransactions]);
 
-  // ---- Transfers (stored as a single 'transfer' transaction) ----
+  // Transfers (stored as a single 'transfer' transaction)
   const addTransfer = useCallback(({ fromAccountId, toAccountId, amount, note, date }) => {
     const tx = {
       id: genId(),
@@ -64,7 +64,7 @@ export function FinanceProvider({ children }) {
     return tx;
   }, [setTransactions]);
 
-  // ---- Account CRUD ----
+  // Account CRUD
   const addAccount = useCallback((acc) => {
     const newAcc = {
       id: genId(),
@@ -91,7 +91,7 @@ export function FinanceProvider({ children }) {
     }));
   }, [setAccounts, setTransactions]);
 
-  // ---- Bulk data ops ----
+  // Bulk data ops
   const replaceAll = useCallback((nextTxs, nextBudgets, nextAccounts, nextCategories, nextRecurrings) => {
     setTransactions(Array.isArray(nextTxs) ? nextTxs : []);
     if (nextBudgets) setBudgets(nextBudgets);
@@ -108,7 +108,7 @@ export function FinanceProvider({ children }) {
     setRecurrings([]);
   }, [setTransactions, setBudgets, setAccounts, setCategories, setRecurrings]);
 
-  // ---- Budget CRUD ----
+  // Budget CRUD
   const setBudget = useCallback((category, amount) => {
     setBudgets((prev) => ({ ...prev, [category]: Math.abs(Number(amount)) || 0 }));
   }, [setBudgets]);
@@ -121,7 +121,7 @@ export function FinanceProvider({ children }) {
     });
   }, [setBudgets]);
 
-  // ---- Category CRUD (keyed by unique name) ----
+  // Category CRUD (keyed by unique name)
   const addCategory = useCallback((cat) => {
     const name = cat.name?.trim();
     if (!name) return null;
@@ -138,7 +138,7 @@ export function FinanceProvider({ children }) {
     setCategories((prev) => prev.filter((c) => c.name !== name));
   }, [setCategories]);
 
-  // ---- Recurring CRUD ----
+  // Recurring CRUD
   const addRecurring = useCallback((rule) => {
     const newRule = {
       id: genId(),
@@ -177,7 +177,7 @@ export function FinanceProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ---- Derived selectors (memoized) ----
+  // Derived selectors (memoized)
   const derived = useMemo(() => {
     const { balances, netWorth } = getAccountBalances(accounts, transactions);
     const now = new Date();

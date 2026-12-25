@@ -1,19 +1,15 @@
 # FinTrack.ai
 
-A warm, eye-friendly, **local-first** personal finance app built with React and Vite. Track income and expenses across multiple accounts, set smart budgets, automate recurring items, forecast your month, and get both rule-based and AI-powered insights — all in the browser, with no account, no backend, and no tracking.
+A **local-first** money tracker built with React and Vite. It handles several accounts, budgets, recurring items and a month-end forecast. Everything is stored in your browser: no account and no tracking.
 
 **Stack:** React 19 - Vite 8 - Chart.js - Framer Motion - Gemini AI (optional)
-**Storage:** localStorage only. Your data never leaves your device.
+**Storage:** localStorage only. Data leaves your device only if you use the optional Gemini features (insights and receipt scanning).
 **Languages:** Bahasa Indonesia and English
 **Installable:** Progressive Web App (works offline, add to home screen)
 
 ---
 
-## Why it stands out
-
-Most finance apps win on data automation and cloud sync, which require a backend, an account, and your data on someone else's server. FinTrack takes the opposite bet: stay **100% local-first and private**, and win on user experience, budgeting intelligence, and honesty. No fabricated numbers, no fake sample data, no dark patterns.
-
-### How it compares
+## How it compares
 
 | Capability | FinTrack | Typical local trackers | Cloud apps (YNAB, Wallet, Money Lover) |
 |---|---|---|---|
@@ -31,7 +27,7 @@ Most finance apps win on data automation and cloud sync, which require a backend
 | Bilingual ID + EN | Yes | Rarely | Some |
 | Bank sync / auto-import | No (by design) | No | Yes |
 
-The one thing cloud apps do that FinTrack deliberately does not is connect to your bank — that needs a backend and financial licensing. Everything else, FinTrack matches or beats while keeping your data on your device.
+FinTrack does not connect to your bank. That would need a backend and a financial licence.
 
 ## Features
 
@@ -54,11 +50,11 @@ The one thing cloud apps do that FinTrack deliberately does not is connect to yo
 ### Insight
 - **Financial health score** (0-100) from four explainable pillars: savings rate, budget adherence, expense stability, and emergency buffer
 - **Smart insights** computed offline from your real data (spending spikes, over-budget alerts, savings observations, category concentration)
-- **AI insights** via Google Gemini (optional) — real analysis only; without a key the panel honestly says a key is required, with no fake sample text
+- **AI insights** via Google Gemini (optional). Without a key the panel says that one is needed
 - Charts: monthly income/expense, category breakdown, and net cash-flow trend
 
 ### Experience
-- Warm-light, eye-friendly palette with consistent design tokens and reduced-motion support
+- Warm, light palette with reduced-motion support
 - Fully responsive: fixed sidebar on desktop, off-canvas drawer on mobile
 - **Command palette** (Ctrl/Cmd-K) for instant navigation and quick actions
 - **Onboarding** first-run flow for language and currency
@@ -81,6 +77,7 @@ Then open http://localhost:5174
 npm run build     # production build (also generates the PWA service worker)
 npm run preview   # preview the production build
 npm run lint      # lint the project
+npm test          # unit tests for the money logic and the Gemini endpoint
 ```
 
 ## Enable AI insights (optional)
@@ -91,11 +88,17 @@ Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com) 
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-Without a key, AI insights are disabled and the app tells you so — it never shows fabricated advice. All other features (including the offline rule-based insights and health score) work without any key.
+Without a key, AI insights are disabled and the app says so. All other features (including the offline rule-based insights and health score) work without any key.
+
+## Security notes
+
+- `vercel.json` sets a Content-Security-Policy, HSTS and the usual hardening headers. A new external service has to be added to the CSP or the browser blocks it.
+- `/api/gemini` accepts two fixed tasks, not free prompts, and allows 10 requests a minute per IP. The count is kept per server instance, so set a quota on the key too.
+- CSV export escapes cells that a spreadsheet would run as a formula.
 
 ## Architecture
 
-Organized by concern: dumb, reusable UI primitives; feature modules that compose them; pure, side-effect-free calculation libraries; and centralized state in React context backed by localStorage with a versioned migration.
+UI primitives, feature modules, calculations and state are kept apart. State lives in React context and is saved to localStorage, with a versioned migration.
 
 ```
 src/
@@ -132,14 +135,7 @@ src/
   pwa/                      manifest + service worker (via vite-plugin-pwa)
 ```
 
-### Design principles
-
-- **Local-first and private** — all data in localStorage; no account, no backend, no analytics.
-- **100% real** — no demo/seed data, no fake AI text, no hardcoded numbers. Every figure is computed from your own entries; exchange rates are fetched live.
-- **Separation of concerns** — calculation (`lib/`), state (`context/`), presentation (`components/`, `features/`) stay independent.
-- **Pure and testable** — every function in `lib/` takes inputs and returns outputs with no side effects.
-- **Accessible by default** — keyboard focus styles, ARIA labels, Escape-to-close dialogs, and `prefers-reduced-motion` support. No emoji; all glyphs are vector icons.
 
 ## License
 
-Built by Sultan Zhalifunnas Musyaffa - [sultanzhalifunnasmusyaffa@gmail.com](mailto:sultanzhalifunnasmusyaffa@gmail.com)
+[MIT](LICENSE). Built by Sultan Zhalifunnas Musyaffa - [sultanzhalifunnasmusyaffa@gmail.com](mailto:sultanzhalifunnasmusyaffa@gmail.com)
